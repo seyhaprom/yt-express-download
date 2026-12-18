@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download YT Express</title>
+  <meta name="description" content="ទាញយកកម្មវិធី YT Express លើ App Store និង Google Play Store" />
+  <script>
+    (function () {
+      var ua = navigator.userAgent || navigator.vendor || window.opera || "";
+      var playStore = "https://play.google.com/store/apps/details?id=com.quantai.cus";
+      var appStore = "https://apps.apple.com/kh/app/yt-express/id6755675016";
+
+      var isAndroid = /android/i.test(ua);
+      var isIOS =
+        (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+      if (isAndroid) {
+        window.location.replace(playStore);
+      } else if (isIOS) {
+        window.location.replace(appStore);
+      }
+    })();
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: "Noto Sans Khmer", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      color: #f8fafc;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .badge {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ef4444, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(239, 68, 68, 0.35);
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 15px 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-apple {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 8px 20px rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-apple:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+
+    .btn-google {
+      background: #10b981;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-google:hover {
+      background: #059669;
+      transform: translateY(-1px);
+    }
+
+    .btn svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .hint {
+      margin-top: 22px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">YT</div>
+    <h1>YT Express</h1>
+    <p class="subtitle">
+      ជ្រើសរើសប្រព័ន្ធទូរស័ព្ទរបស់អ្នកដើម្បីទាញយកកម្មវិធី<br />
+      Choose your store to download the app
+    </p>
+
+    <div class="buttons">
+      <a
+        class="btn btn-apple"
+        href="https://apps.apple.com/kh/app/yt-express/id6755675016"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z" />
+        </svg>
+        <span>Download on App Store</span>
+      </a>
+
+      <a
+        class="btn btn-google"
+        href="https://play.google.com/store/apps/details?id=com.quantai.cus"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 0 1-.609-1.334V3.148c0-.517.224-.995.608-1.334zm11.597 11.6l2.79 2.79-11.27 6.416 8.48-9.206zm3.78-3.78l2.58 1.468c.845.48.845 1.716 0 2.196l-2.58 1.468-3.073-3.073 3.073-2.059zM6.726 1.38l11.27 6.416-2.79 2.79-8.48-9.206z" />
+        </svg>
+        <span>Get it on Google Play</span>
+      </a>
+    </div>
+
+    <p class="hint">កំពុងបញ្ជូនទៅ Store ដោយស្វ័យប្រវត្តិសម្រាប់ទូរស័ព្ទ...</p>
+  </main>
+</body>
+</html>
