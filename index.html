@@ -3,118 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
-  <meta name="apple-itunes-app" content="app-id=6755675016" />
   <title>Download YT Express</title>
   <meta name="description" content="ទាញយកកម្មវិធី YT Express លើ App Store និង Google Play Store" />
   <script>
     (function () {
       var ua = navigator.userAgent || navigator.vendor || window.opera || "";
-      var androidPackage = "com.quantai.cus";
-      var playStoreWeb = "https://play.google.com/store/apps/details?id=" + androidPackage;
-      var playStoreIntent =
-        "intent://details?id=" +
-        androidPackage +
-        "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" +
-        encodeURIComponent(playStoreWeb) +
-        ";end";
-      var appStoreWeb = "https://apps.apple.com/kh/app/yt-express/id6755675016";
-
-      // បើកម្មវិធី YT Express មាន Custom URL Scheme (ឧ. "ytexpress://") អាចដាក់នៅទីនេះ
-      var customAppScheme = "";
+      var playStore = "https://play.google.com/store/apps/details?id=com.quantai.cus";
+      var appStore = "https://apps.apple.com/kh/app/yt-express/id6755675016";
 
       var isAndroid = /android/i.test(ua);
       var isIOS =
         (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) ||
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      var isMobile = isAndroid || isIOS;
 
-      var isRestrictedWebView =
-        /; wv\)|FBAN|FBAV|Instagram|MicroMessenger|Line\/|TikTok|BytedanceWebview|Zalo/i.test(ua);
-      var supportsAndroidIntent =
-        isAndroid &&
-        !isRestrictedWebView &&
-        /Chrome|SamsungBrowser|EdgA|OPR|Firefox/i.test(ua);
-
-      var leftPage = false;
-      function markLeft() {
-        leftPage = true;
+      if (isAndroid) {
+        window.location.replace(playStore);
+      } else if (isIOS) {
+        window.location.replace(appStore);
       }
-
-      function revealFallbackUI() {
-        document.documentElement.classList.remove("redirecting");
-        var hint = document.getElementById("hint-text");
-        if (hint && isMobile) {
-          hint.textContent = "ចុចប៊ូតុងខាងលើ ប្រសិនបើមិនបានបើក Store ដោយស្វ័យប្រវត្តិ";
-        }
-      }
-
-      if (isMobile) {
-        document.documentElement.classList.add("redirecting");
-        window.addEventListener("pagehide", markLeft);
-        window.addEventListener("blur", markLeft);
-        document.addEventListener("visibilitychange", function () {
-          if (document.hidden) {
-            markLeft();
-          } else if (leftPage) {
-            revealFallbackUI();
-          }
-        });
-        window.addEventListener("pageshow", function (event) {
-          if (event.persisted || leftPage) {
-            revealFallbackUI();
-          }
-        });
-      }
-
-      function goToStore() {
-        if (leftPage || document.hidden) return;
-        if (isAndroid) {
-          if (supportsAndroidIntent) {
-            window.location.href = playStoreIntent;
-            setTimeout(function () {
-              if (!leftPage && !document.hidden) {
-                window.location.replace(playStoreWeb);
-              }
-            }, 350);
-          } else {
-            window.location.replace(playStoreWeb);
-          }
-        } else if (isIOS) {
-          window.location.replace(appStoreWeb);
-        }
-      }
-
-      if (isMobile) {
-        if (customAppScheme) {
-          window.location.href = customAppScheme;
-          setTimeout(goToStore, 600);
-        } else {
-          goToStore();
-        }
-        setTimeout(revealFallbackUI, 1500);
-      }
-
-      document.addEventListener("DOMContentLoaded", function () {
-        var googleBtn = document.getElementById("btn-google");
-        var appleBtn = document.getElementById("btn-apple");
-        var buttons = document.getElementById("store-buttons");
-
-        if (supportsAndroidIntent && googleBtn) {
-          googleBtn.setAttribute("href", playStoreIntent);
-        }
-
-        if (isAndroid && buttons && googleBtn && appleBtn) {
-          buttons.insertBefore(googleBtn, appleBtn);
-        }
-
-        if (!isMobile) {
-          var hint = document.getElementById("hint-text");
-          if (hint) {
-            hint.textContent = "ស្កេន QR ឬជ្រើសរើស Store តាមប្រព័ន្ធទូរស័ព្ទរបស់អ្នក";
-          }
-        }
-      });
     })();
   </script>
   <style>
@@ -145,14 +51,6 @@
       text-align: center;
       backdrop-filter: blur(16px);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    html.redirecting .card {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translateY(8px);
     }
 
     .badge {
@@ -251,9 +149,8 @@
       Choose your store to download the app
     </p>
 
-    <div class="buttons" id="store-buttons">
+    <div class="buttons">
       <a
-        id="btn-apple"
         class="btn btn-apple"
         href="https://apps.apple.com/kh/app/yt-express/id6755675016"
         rel="noopener noreferrer"
@@ -265,7 +162,6 @@
       </a>
 
       <a
-        id="btn-google"
         class="btn btn-google"
         href="https://play.google.com/store/apps/details?id=com.quantai.cus"
         rel="noopener noreferrer"
@@ -277,7 +173,7 @@
       </a>
     </div>
 
-    <p class="hint" id="hint-text">កំពុងបញ្ជូនទៅ Store ដោយស្វ័យប្រវត្តិសម្រាប់ទូរស័ព្ទ...</p>
+    <p class="hint">កំពុងបញ្ជូនទៅ Store ដោយស្វ័យប្រវត្តិសម្រាប់ទូរស័ព្ទ...</p>
   </main>
 </body>
 </html>
